@@ -1,0 +1,4 @@
+id,created_time,ad_id,ad_name,adset_id,adset_name,campaign_id,campaign_name,form_id,form_name,is_organic,platform,full_name,phone_number,email,city,state
+123456789,2026-06-01T10:00:00+0000,9876543,LeadGen_Creative1,456789,Audience_Broad,123456,Summer_Campaign,111222,Contact_Us,false,fb,Michael Scott,9182736450,michael.scott@dundermifflin.com,Scranton,Pennsylvania
+123456790,2026-06-01T11:15:00+0000,9876543,LeadGen_Creative1,456789,Audience_Broad,123456,Summer_Campaign,111222,Contact_Us,false,ig,Dwight Schrute,9876543210,dwight@schrutefarms.com,Scranton,Pennsylvania
+123456791,2026-06-02T09:30:00+0000,9876543,LeadGen_Creative2,456789,Audience_Broad,123456,Summer_Campaign,111222,Contact_Us,true,fb,Jim Halpert,9123456780,jim.halpert@dundermifflin.com,Philadelphia,Pennsylvania

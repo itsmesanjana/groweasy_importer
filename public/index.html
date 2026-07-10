@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GrowEasy | AI CSV Importer</title>
+    <!-- Modern Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- PapaParse CDN for frontend preview -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.4.1/papaparse.min.js"></script>
+    <!-- Canvas Confetti for success animation -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.2/dist/confetti.browser.min.js"></script>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="app-container">
+        <header>
+            <div class="logo">
+                <span class="gradient-text">GrowEasy</span> Importer
+            </div>
+            <p class="subtitle">Intelligently map any CSV format to your CRM</p>
+        </header>
+
+        <main>
+            <!-- Step 1: Upload -->
+            <section id="upload-section" class="card active">
+                <h2>1. Upload CSV</h2>
+                <div class="drop-zone" id="drop-zone">
+                    <div class="drop-icon">📁</div>
+                    <p>Drag & Drop your CSV file here</p>
+                    <p class="or-text">or</p>
+                    <label for="file-input" class="btn primary-btn">Browse Files</label>
+                    <input type="file" id="file-input" accept=".csv" hidden>
+                </div>
+            </section>
+
+            <!-- Step 2: Preview -->
+            <section id="preview-section" class="card hidden">
+                <div class="card-header">
+                    <h2>2. Data Preview</h2>
+                    <div class="actions">
+                        <button id="cancel-btn" class="btn secondary-btn">Cancel</button>
+                        <button id="confirm-btn" class="btn primary-btn">Confirm Import</button>
+                    </div>
+                </div>
+                <div class="table-container">
+                    <table id="preview-table">
+                        <thead id="preview-head"></thead>
+                        <tbody id="preview-body"></tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Step 3: Loading -->
+            <section id="loading-section" class="card hidden text-center">
+                <div class="skeleton-container">
+                    <div class="skeleton-line title-skeleton"></div>
+                    <div class="skeleton-line"></div>
+                    <div class="skeleton-line"></div>
+                    <div class="skeleton-line"></div>
+                </div>
+                <h2 class="mt-2">AI is analyzing your data...</h2>
+                <p class="text-secondary">Intelligently mapping unstructured columns to CRM standard fields.</p>
+            </section>
+
+            <!-- Step 4: Results -->
+            <section id="results-section" class="card hidden">
+                <div class="card-header">
+                    <h2>3. Import Results</h2>
+                    <div class="actions">
+                        <button id="download-json-btn" class="btn secondary-btn">Download JSON</button>
+                        <button id="download-csv-btn" class="btn primary-btn">Download CSV</button>
+                        <button id="new-import-btn" class="btn secondary-btn">New Import</button>
+                    </div>
+                </div>
+                
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <h3 id="stat-imported" class="text-success">0</h3>
+                        <p>Total Processed</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3 id="stat-quality" class="text-accent">0%</h3>
+                        <p>High Quality Leads</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3 id="stat-completeness" class="text-warning">0%</h3>
+                        <p>Data Completeness</p>
+                    </div>
+                </div>
+
+                <div class="table-header-flex">
+                    <h3>Review & Edit Records</h3>
+                    <span class="text-secondary text-sm">💡 Click any cell to edit before downloading</span>
+                </div>
+                <div class="table-container">
+                    <table id="results-table">
+                        <thead id="results-head">
+                            <tr>
+                                <th>Name</th>
+                                <th>Email</th>
+                                <th>Mobile</th>
+                                <th>Status</th>
+                                <th>Source</th>
+                                <th>City</th>
+                            </tr>
+                        </thead>
+                        <tbody id="results-body"></tbody>
+                    </table>
+                </div>
+                
+                <!-- Skipped records table can be added here if needed -->
+            </section>
+        </main>
+    </div>
+    
+    <script src="app.js"></script>
+</body>
+</html>
